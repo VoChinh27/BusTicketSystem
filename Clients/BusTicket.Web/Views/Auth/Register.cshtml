@@ -1,0 +1,31 @@
+﻿@{
+    ViewBag.Title = "Đăng ký";
+}
+
+<div class="container mt-5" style="max-width: 400px;">
+    <h3 class="text-center text-primary mb-4">Đăng Ký Tài Khoản</h3>
+
+    @if (ViewBag.Error != null)
+    {
+        <div class="alert alert-danger">@ViewBag.Error</div>
+    }
+
+    <form asp-action="Register" method="post" class="card p-4 shadow-sm">
+        <div class="mb-3">
+            <label class="form-label">Họ và Tên</label>
+            <input type="text" name="fullName" class="form-control" required placeholder="VD: Nguyễn Văn A" />
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Tên đăng nhập (Username)</label>
+            <input type="text" name="username" class="form-control" required />
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Mật khẩu</label>
+            <input type="password" name="password" class="form-control" required />
+        </div>
+        <button type="submit" class="btn btn-primary w-100 mb-2">Đăng Ký</button>
+        <div class="text-center">
+            <small>Đã có tài khoản? <a href="/Auth/Login">Đăng nhập ngay</a></small>
+        </div>
+    </form>
+</div>

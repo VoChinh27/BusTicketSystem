@@ -1,0 +1,11 @@
+C:\Users\vochi\source\repos\BusTicketSystem\Shared\BusTicket.Shared\bin\Debug\net10.0\BusTicket.Shared.deps.json
+C:\Users\vochi\source\repos\BusTicketSystem\Shared\BusTicket.Shared\bin\Debug\net10.0\BusTicket.Shared.dll
+C:\Users\vochi\source\repos\BusTicketSystem\Shared\BusTicket.Shared\bin\Debug\net10.0\BusTicket.Shared.pdb
+C:\Users\vochi\source\repos\BusTicketSystem\Shared\BusTicket.Shared\obj\Debug\net10.0\BusTicket.Shared.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\vochi\source\repos\BusTicketSystem\Shared\BusTicket.Shared\obj\Debug\net10.0\BusTicket.Shared.AssemblyInfoInputs.cache
+C:\Users\vochi\source\repos\BusTicketSystem\Shared\BusTicket.Shared\obj\Debug\net10.0\BusTicket.Shared.AssemblyInfo.cs
+C:\Users\vochi\source\repos\BusTicketSystem\Shared\BusTicket.Shared\obj\Debug\net10.0\BusTicket.Shared.csproj.CoreCompileInputs.cache
+C:\Users\vochi\source\repos\BusTicketSystem\Shared\BusTicket.Shared\obj\Debug\net10.0\BusTicket.Shared.dll
+C:\Users\vochi\source\repos\BusTicketSystem\Shared\BusTicket.Shared\obj\Debug\net10.0\refint\BusTicket.Shared.dll
+C:\Users\vochi\source\repos\BusTicketSystem\Shared\BusTicket.Shared\obj\Debug\net10.0\BusTicket.Shared.pdb
+C:\Users\vochi\source\repos\BusTicketSystem\Shared\BusTicket.Shared\obj\Debug\net10.0\ref\BusTicket.Shared.dll

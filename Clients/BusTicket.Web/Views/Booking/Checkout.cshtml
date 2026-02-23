@@ -1,0 +1,157 @@
+﻿@{
+    var schedule = ViewBag.Schedule;
+    // Thêm check null an toàn đề phòng API chưa kịp trả data
+    var bookedSeats = ViewBag.BookedSeats as List<int> ?? new List<int>();
+}
+
+<style>
+    .bus-container {
+        width: 300px;
+        margin: auto;
+        padding: 20px;
+        border: 2px solid #333;
+        border-radius: 20px 20px 5px 5px;
+        background: #f8f9fa;
+    }
+
+    .driver-area {
+        text-align: right;
+        border-bottom: 2px dashed #ccc;
+        padding-bottom: 10px;
+        margin-bottom: 20px;
+        font-weight: bold;
+        color: #666;
+    }
+
+    .seat {
+        width: 45px;
+        height: 45px;
+        margin: 5px;
+        border-radius: 8px;
+        cursor: pointer;
+        text-align: center;
+        line-height: 45px;
+        color: white;
+        font-weight: bold;
+        transition: 0.2s;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+        .seat.available {
+            background-color: #28a745;
+        }
+
+            .seat.available:hover {
+                background-color: #218838;
+                transform: scale(1.1);
+            }
+
+        .seat.booked {
+            background-color: #dc3545;
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+
+        .seat.selected {
+            background-color: #ffc107;
+            color: black;
+            border: 2px solid #d39e00;
+        }
+
+    .seat-row {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 10px;
+    }
+
+    .aisle {
+        width: 40px;
+    }
+    /* Lối đi ở giữa */
+</style>
+
+<div class="container mt-4 text-center">
+    <h2>Chọn ghế cho tuyến: <span class="text-primary">@schedule.RouteName</span></h2>
+    <p class="text-muted">Giá vé: <b>@schedule.Price.ToString("N0") VNĐ</b> | Khởi hành: @schedule.DepartureTime.ToString("dd/MM/yyyy HH:mm")</p>
+
+    <div class="d-flex justify-content-center mb-3 gap-4 fw-bold">
+        <div><span class="d-inline-block rounded align-middle shadow-sm" style="width:20px;height:20px;background:#28a745;"></span> Ghế trống</div>
+        <div><span class="d-inline-block rounded align-middle shadow-sm" style="width:20px;height:20px;background:#ffc107;"></span> Đang chọn</div>
+        <div><span class="d-inline-block rounded align-middle shadow-sm" style="width:20px;height:20px;background:#dc3545;opacity:0.7"></span> Đã bán</div>
+    </div>
+
+    <div class="bus-container shadow">
+        <div class="driver-area">Vô lăng 🎡</div>
+
+        <div id="seat-map">
+            @for (int row = 0; row < 10; row++)
+            {
+                <div class="seat-row">
+                    @for (int col = 1; col <= 4; col++)
+                    {
+                        int seatNo = row * 4 + col;
+                        bool isBooked = bookedSeats.Contains(seatNo);
+                        string seatClass = isBooked ? "booked" : "available";
+
+                        <div class="seat @seatClass" data-seat="@seatNo" onclick="selectSeat(this, @isBooked.ToString().ToLower())">
+                            @seatNo
+                        </div>
+                        if (col == 2)
+                        {
+                            <div class="aisle"></div>
+                        }
+                    }
+                </div>
+            }
+        </div>
+    </div>
+
+    <form asp-action="ProcessCheckout" method="post" class="mt-4" id="bookingForm" style="display:none;" onsubmit="disableButton()">
+        <input type="hidden" name="scheduleId" value="@schedule.Id" />
+        <input type="hidden" name="selectedSeats" id="inputSeatNumber" />
+        <h4 class="text-success">Bạn đang chọn ghế số: <span id="displaySeat"></span></h4>
+        <button type="submit" id="btnSubmit" class="btn btn-primary btn-lg mt-2 px-5 shadow">Thanh Toán & Đặt Vé</button>
+    </form>
+</div>
+
+<script>
+    let selectedSeats = []; // Đổi thành mảng để lưu nhiều ghế
+
+    function selectSeat(element, isBooked) {
+        if (isBooked) {
+            alert("Ghế này đã bị người khác mua, vui lòng chọn ghế trống (màu xanh)!");
+            return;
+        }
+
+        let seatNo = element.getAttribute('data-seat');
+
+        // Nếu ghế đã được chọn rồi -> Bấm vào để Hủy chọn
+        if (selectedSeats.includes(seatNo)) {
+            selectedSeats = selectedSeats.filter(s => s !== seatNo);
+            element.classList.remove('selected');
+        }
+        // Nếu ghế chưa chọn -> Thêm vào mảng
+        else {
+            selectedSeats.push(seatNo);
+            element.classList.add('selected');
+        }
+
+        // Cập nhật Giao diện nút Thanh toán
+        if (selectedSeats.length > 0) {
+            // Gom mảng thành chuỗi cách nhau bằng dấu phẩy (VD: 1,2,5)
+            document.getElementById('inputSeatNumber').value = selectedSeats.join(',');
+            document.getElementById('displaySeat').innerText = selectedSeats.join(', ');
+            document.getElementById('bookingForm').style.display = "block";
+        } else {
+            document.getElementById('bookingForm').style.display = "none";
+        }
+    }
+
+    // ĐÃ SỬA: Hàm khóa nút bấm tránh người dùng click 2 lần liên tiếp
+    function disableButton() {
+        var btn = document.getElementById('btnSubmit');
+        // Đổi nội dung nút thành icon xoay vòng (spinner của Bootstrap)
+        btn.innerHTML = '<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Đang xử lý...';
+        btn.disabled = true; // Khóa chết nút
+    }
+</script>

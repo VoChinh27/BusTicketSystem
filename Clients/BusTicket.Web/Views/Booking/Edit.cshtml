@@ -1,0 +1,35 @@
+﻿@model BusTicket.Shared.DTOs.ScheduleDto
+
+<div class="container mt-4">
+    <div class="card shadow-sm border-warning" style="max-width: 600px; margin: auto;">
+        <div class="card-header bg-warning text-dark">
+            <h4 class="mb-0">Sửa Chuyến Xe</h4>
+        </div>
+        <div class="card-body">
+            <form asp-action="Edit" method="post">
+                <input type="hidden" name="Id" value="@Model.Id" />
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Tên Tuyến Đường</label>
+                    <input type="text" name="RouteName" value="@Model.RouteName" class="form-control" required />
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Ngày Giờ Khởi Hành</label>
+                    <input type="datetime-local" name="DepartureTime" value="@Model.DepartureTime.ToString("yyyy-MM-ddTHH:mm")" class="form-control" required />
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Giá Vé (VNĐ)</label>
+                    <input type="number" name="Price" value="@Model.Price" class="form-control" required />
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Số Lượng Ghế trống</label>
+                    <input type="number" name="AvailableSeats" value="@Model.AvailableSeats" class="form-control" required />
+                </div>
+                <div class="d-flex justify-content-between">
+                    <a href="/Booking/Index" class="btn btn-secondary">Hủy bỏ</a>
+                    <button type="submit" class="btn btn-warning">Cập Nhật</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,62 @@
+﻿@model BusTicket.Web.Models.BookingViewModel
+
+<div class="d-flex justify-content-between align-items-center mb-3 mt-3">
+    <h2>
+        Lịch Trình Xe
+        @if (ViewBag.Role == "Admin")
+        {
+            <span class="badge bg-danger text-white fs-6 align-middle">Khu vực Admin</span>
+            <a href="/Admin/Dashboard" class="btn btn-sm btn-dark ms-3 shadow-sm">Vào Trang Quản Trị</a>
+        }
+    </h2>
+
+    @if (ViewBag.Role != "Admin")
+    {
+        <a href="/Booking/History" class="btn btn-info text-white shadow-sm">
+            <i class="bi bi-clock-history"></i> Lịch sử vé của tôi
+        </a>
+    }
+</div>
+
+<div class="table-responsive">
+    <table class="table table-hover table-bordered shadow-sm bg-white">
+        <thead class="table-primary">
+            <tr>
+                <th>Tuyến</th>
+                <th>Giờ chạy</th>
+                <th>Giá vé</th>
+                <th>Chỗ trống</th>
+                <th>Hành động</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.Schedules)
+            {
+                <tr>
+                    <td class="fw-bold">@item.RouteName</td>
+                    <td>@item.DepartureTime.ToString("dd/MM/yyyy HH:mm")</td>
+                    <td class="text-danger fw-bold">@item.Price.ToString("N0") đ</td>
+                    <td>
+                        <span class="badge bg-secondary fs-6">@item.AvailableSeats ghế</span>
+                    </td>
+                    <td>
+                        @if (ViewBag.Role == "Admin")
+                        {
+                            <a href="/Booking/Edit?id=@item.Id" class="btn btn-sm btn-warning">Sửa</a>
+                            <a href="/Booking/Delete?id=@item.Id" class="btn btn-sm btn-danger" onclick="return confirm('Bạn có chắc chắn muốn xóa chuyến này?');">Xóa</a>
+                        }
+                        else
+                        {
+                            <a href="/Booking/Checkout?scheduleId=@item.Id" class="btn btn-sm btn-success">Chọn ghế / Đặt vé</a>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+@if (ViewBag.Role == "Admin")
+{
+    <a href="/Booking/Create" class="btn btn-primary mt-2 shadow-sm">+ Thêm chuyến xe mới</a>
+}

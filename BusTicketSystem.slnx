@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/Clients/">
+    <Project Path="Clients/BusTicket.Web/BusTicket.Web.csproj" />
+  </Folder>
+  <Folder Name="/Services/">
+    <Project Path="Services/CustomerService/CustomerService.csproj" />
+    <Project Path="Services/PaymentService/PaymentService.csproj" />
+    <Project Path="Services/ScheduleService/ScheduleService.csproj" />
+    <Project Path="Services/TicketService/TicketService.csproj" />
+  </Folder>
+  <Folder Name="/Shared/">
+    <Project Path="Shared/BusTicket.Shared/BusTicket.Shared.csproj" />
+  </Folder>
+</Solution>

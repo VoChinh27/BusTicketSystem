@@ -1,0 +1,34 @@
+[
+  {
+    "ContainingType": "BusTicket.Services.PaymentService.Controllers.PaymentController",
+    "Method": "Process",
+    "RelativePath": "api/Payment/process",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "req",
+        "Type": "BusTicket.Services.PaymentService.Controllers.PaymentRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "BusTicket.Services.PaymentService.Controllers.PaymentController",
+    "Method": "Refund",
+    "RelativePath": "api/Payment/refund",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "System.Object",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  }
+]
